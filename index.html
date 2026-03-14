@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraj Mishra - DevOps Engineer | PrivaSapien</title>
+    <meta name="description" content="Suraj Mishra - DevOps Engineer at PrivaSapien (Gurugram). Kubernetes, Docker, AWS, CICD expert. Ex-Sinch. B.Tech CSE Lovely Professional University.">
+    <meta property="og:title" content="Suraj Mishra - DevOps Engineer">
+    <meta property="og:description" content="Kubernetes | Docker | AWS | CICD | Terraform | Prometheus">
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/12345678?v=4">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f; --bg-secondary: #1a1a24; --accent: #00d4aa; --text: #f0f0f5;
+            --glass: rgba(255,255,255,0.05); --border: rgba(255,255,255,0.1);
+        }
+        [data-theme="light"] {
+            --bg-primary: #f8fafc; --bg-secondary: #e2e8f0; --accent: #059669; --text: #1e293b;
+            --glass: rgba(0,0,0,0.05); --border: rgba(0,0,0,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace; 
+            background: var(--bg-primary); color: var(--text); line-height: 1.7; overflow-x: hidden;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        header { 
+            text-align: center; padding: 80px 20px; background: var(--glass); 
+            backdrop-filter: blur(20px); border-radius: 24px; border: 1px solid var(--border);
+            margin-bottom: 50px; position: relative; overflow: hidden;
+        }
+        header::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; 
+            background: linear-gradient(90deg, var(--accent), #3b82f6, #ec4899, var(--accent));
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
+        h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; margin-bottom: 12px; 
+             background: linear-gradient(135deg, var(--accent), #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+             background-clip: text;
+        }
+        .subtitle { font-size: clamp(1.2rem, 3vw, 1.8rem); opacity: 0.9; margin-bottom: 8px; }
+        .location-badge { 
+            display: inline-flex; align-items: center; gap: 8px; background: var(--glass); 
+            padding: 12px 24px; border-radius: 50px; border: 1px solid var(--border); font-weight: 600;
+        }
+        .theme-toggle { 
+            position: absolute; top: 20px; right: 20px; background: var(--glass); border: 1px solid var(--border);
+            width: 50px; height: 50px; border-radius: 12px; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; font-size: 1.2em; transition: all 0.3s;
+        }
+        .theme-toggle:hover { transform: scale(1.1); }
+        .section { 
+            background: var(--glass); backdrop-filter: blur(15px); border: 1px solid var(--border);
+            border-radius: 20px; padding: 40px; margin-bottom: 30px; transition: transform 0.3s;
+        }
+        .section:hover { transform: translateY(-4px); }
+        h2 { 
+            font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 30px; text-align: center;
+            background: linear-gradient(135deg, var(--accent), #3b82f6); -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; position: relative;
+        }
+        h2::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+                    width: 60px; height: 4px; background: var(--accent); border-radius: 2px; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .skill { 
+            display: flex; align-items: center; gap: 12px; padding: 20px; background: var(--bg-secondary);
+            border-radius: 16px; border: 1px solid var(--border); font-weight: 600; transition: all 0.3s;
+            cursor: default;
+        }
+        .skill:hover { background: var(--accent); color: #000; transform: translateY(-2px); }
+        .skill-icon { font-size: 1.4em; }
+        .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .project { 
+            padding: 28px; border-radius: 16px; border-left: 5px solid var(--accent); background: var(--bg-secondary);
+            transition: all 0.3s;
+        }
+        .project:hover { transform: translateY(-6px); box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+        .project-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .project-title { font-size: 1.3em; font-weight: 700; }
+        .project-date { background: var(--glass); padding: 4px 12px; border-radius: 20px; font-size: 0.85em; opacity: 0.8; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
+        .contact-card { 
+            text-align: center; padding: 30px 20px; background: var(--bg-secondary); border-radius: 16px; 
+            border: 1px solid var(--border); transition: all 0.3s;
+        }
+        .contact-card:hover { transform: translateY(-8px); border-color: var(--accent); }
+        .contact-icon { font-size: 3em; margin-bottom: 16px; opacity: 0.8; }
+        .contact-link { 
+            display: inline-block; background: var(--accent); color: #000; padding: 14px 28px; 
+            border-radius: 12px; font-weight: 700; font-size: 1.1em; text-decoration: none;
+            transition: all 0.3s;
+        }
+        .contact-link:hover { background: #059669; transform: scale(1.05); }
+        .linkedin-badge { 
+            display: inline-flex; align-items: center; gap: 8px; background: #0a66c2; 
+            color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.9em; font-weight: 600;
+            margin-top: 12px; text-decoration: none;
+        }
+        footer { text-align: center; padding: 40px 20px; opacity: 0.7; font-size: 0.9em; }
+        @media (max-width: 768px) { .container { padding: 15px; } .section { padding: 25px 20px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light">🌙</button>
+            <h1>Suraj Mishra</h1>
+            <p class="subtitle">DevOps Engineer 2 • PrivaSapien</p>
+            <div class="location-badge">
+                <span>🌐 Gurugram, Haryana</span> • <span>Ex-Sinch</span> • <span>B.Tech CSE • LPU</span>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2>💼 Professional Summary</h2>
+            <p style="font-size: 1.15em; text-align: center; max-width: 900px; margin: 0 auto 40px; opacity: 0.95;">
+                Skilled DevOps Engineer automating development operations for efficiency, scalability, and reliability. 
+                Expert in Kubernetes clusters, Docker CICD pipelines, AWS infrastructure, Terraform IaC, and Prometheus monitoring.
+                3+ years delivering production systems at Sinch → now scaling PrivaSapien.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>🛠 Technology Stack</h2>
+            <div class="skills-grid">
+                <div class="skill"><span class="skill-icon">🐳</span> Docker & Kubernetes</div>
+                <div class="skill"><span class="skill-icon">☁️</span> AWS Cloud</div>
+                <div class="skill"><span class="skill-icon">🔄</span> CICD Pipelines</div>
+                <div class="skill"><span class="skill-icon">📦</span> GitLab CI</div>
+                <div class="skill"><span class="skill-icon">💻</span> Bash / PowerShell</div>
+                <div class="skill"><span class="skill-icon">📊</span> Prometheus + Grafana</div>
+                <div class="skill"><span class="skill-icon">🐘</span> MongoDB / MySQL</div>
+                <div class="skill"><span class="skill-icon">🔧</span> Terraform IaC</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>💼 Experience</h2>
+            <div class="projects">
+                <div class="project">
+                    <div class="project-header">
+                        <span style="font-size: 1.6em;">🏢</span>
+                        <div>
+                            <div class="project-title">DevOps Engineer 2</div>
+                            <div style="color: var(--accent); font-weight: 600;">PrivaSapien</div>
+                            <div class="project-date">June 2025 - Present • Gurugram, Haryana</div>
+                        </div>
+                    </div>
+                    <p>Scaling Kubernetes infrastructure and CICD pipelines for enterprise applications.</p>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <span style="font-size: 1.6em;">⚡</span>
+                        <div>
+                            <div class="project-title">Software Engineer</div>
+                            <div style="color: var(--accent); font-weight: 600;">Sinch</div>
+                            <div class="project-date">Mar 2022 - May 2025 • Noida, UP</div>
+                        </div>
+                    </div>
+                    <p>Spearheaded Kubernetes clusters, Docker automation (40% faster deployments), AWS optimization, MongoDB management.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>📞 Contact</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <a href="mailto:surajmishra.sm797@gmail.com" class="contact-link">surajmishra.sm797@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/surajmishra7241/" class="contact-link" target="_blank">Connect on LinkedIn</a>
+                    <a href="https://www.linkedin.com/in/surajmishra7241/" class="linkedin-badge" target="_blank">in/surajmishra7241</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🐙</div>
+                    <h3>GitHub</h3>
+                    <a href="https://github.com/yourusername" class="contact-link" target="_blank">github.com/yourusername</a>
+                    <p style="font-size: 0.9em; opacity: 0.8; margin-top: 8px;">(Add your GitHub)</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>© 2026 Suraj Mishra | DevOps Engineer | <a href="https://www.linkedin.com/in/surajmishra7241/" style="color: var(--accent);">LinkedIn</a></p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.querySelector('.theme-toggle').textContent = document.documentElement.dataset.theme === 'light' ? '🌙' : '☀️';
+        }
+        // Set initial theme
+        if (localStorage.theme === 'light' || (!localStorage.theme && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            document.documentElement.dataset.theme = 'light';
+            document.querySelector('.theme-toggle').textContent = '🌙';
+        }
+    </script>
+</body>
+</html>
